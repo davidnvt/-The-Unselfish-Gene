@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: The Unselfish Gene | IELTS VĂN THẮNG</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --bg-body: #f0f4fa;
+            --text-primary: #1a2c3e;
+            --accent: #2c6e5c;
+            --accent-light: #e0f0ea;
+            --border-light: #e9edf2;
+            --quiz-bg: #ffffff;
+            --card-shadow: 0 8px 20px rgba(0,0,0,0.04);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #eef2f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+        }
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+        .reading-section {
+            width: 50%;
+            background: #fff;
+            overflow-y: auto;
+            padding: 1.6rem 1.8rem;
+            border-right: 1px solid var(--border-light);
+            box-shadow: 2px 0 12px rgba(0,0,0,0.02);
+        }
+        .quiz-section {
+            width: 50%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 1.6rem 1.5rem;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+        h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1f3b4c, #2c5a6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.2px;
+        }
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #f1f5f9;
+            padding: 5px 14px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.7rem;
+            color: #1e5f7a;
+            text-decoration: none;
+            transition: 0.2s;
+            margin-bottom: 1rem;
+        }
+        .brand-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0.3rem 0 0.8rem;
+        }
+        .badge-passage {
+            background: #eef2fa;
+            padding: 5px 12px;
+            border-radius: 60px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            color: #2c5a6e;
+        }
+        p {
+            font-family: 'Merriweather', serif;
+            font-size: 0.75rem;
+            line-height: 1.65;
+            margin-bottom: 0.9rem;
+            text-align: justify;
+        }
+        .quiz-card {
+            background: var(--quiz-bg);
+            border-radius: 22px;
+            margin-bottom: 24px;
+            padding: 1.1rem 1.3rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid #eef2f8;
+        }
+        .section-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.8rem;
+            color: #1f3e48;
+            border-left: 4px solid var(--accent);
+            padding-left: 10px;
+        }
+        .mc-option {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .mc-option label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: 0.1s;
+            font-size: 0.73rem;
+            border: 1px solid #e9edf2;
+        }
+        .mc-option input {
+            margin: 0;
+            accent-color: var(--accent);
+        }
+        .summary-input {
+            display: inline-block;
+            width: 110px;
+            margin: 0 5px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.7rem;
+            border-radius: 40px;
+            border: 1.5px solid #d0dae5;
+            text-align: center;
+            background: white;
+            font-weight: 500;
+        }
+        .yn-radio-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 6px;
+            flex-wrap: wrap;
+        }
+        .yn-radio-group label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #f1f5f9;
+            padding: 4px 12px;
+            border-radius: 32px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+        .question-block {
+            margin-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 12px;
+        }
+        .question-text {
+            font-weight: 600;
+            font-size: 0.75rem;
+            margin-bottom: 6px;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 44px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 12px;
+            box-shadow: 0 2px 6px rgba(44,156,110,0.2);
+        }
+        .btn-submit:hover {
+            background: #1e5a48;
+            transform: scale(0.98);
+        }
+        .score-area {
+            background: linear-gradient(105deg, #1f3e48, #17323b);
+            border-radius: 40px;
+            padding: 10px 18px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+        }
+        .reset-quiz {
+            background: rgba(255,255,245,0.2);
+            border: none;
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: rgba(255,255,245,0.35);
+        }
+        .explanation-box {
+            background: #eef2f9;
+            border-radius: 16px;
+            padding: 10px 14px;
+            font-size: 0.7rem;
+            margin-top: 10px;
+            border-left: 4px solid var(--accent);
+            display: none;
+            line-height: 1.45;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .summary-heading {
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 0.75rem;
+            text-align: center;
+            color: #1f3e48;
+            background: #f0f4fa;
+            display: inline-block;
+            width: 100%;
+            padding: 5px 0;
+            border-radius: 30px;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 12px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+        hr {
+            margin: 14px 0;
+            border-color: #e2e9f0;
+        }
+        .instruction-text {
+            background: #f0f4fa;
+            padding: 10px;
+            border-radius: 18px;
+            margin-bottom: 14px;
+            font-size: 0.7rem;
+            line-height: 1.4;
+        }
+        @media (max-width: 950px) {
+            body { overflow: auto; height: auto; }
+            .dashboard { flex-direction: column; }
+            .reading-section, .quiz-section { width: 100%; height: auto; border-right: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (clean, no highlights) -->
+    <div class="reading-section">
+        <div>
+            <h1><i class="fas fa-dove"></i> The Unselfish Gene<br><span style="font-size:0.85rem; font-style:italic;">A psychologist's view on human nature & cooperation</span></h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fab fa-facebook"></i> IELTS VĂN THẮNG - Academic Reading</a>
+                <span class="badge-passage"><i class="fas fa-book-open"></i> Cambridge 19 Test 4 Passage 3</span>
+            </div>
+        </div>
+
+        <!-- Full passage text -->
+        <p><strong>There has long been a general assumption that human beings are essentially selfish.</strong> We're apparently ruthless, with strong impulses to compete against each other for resources and to accumulate power and possessions. If we are kind to one another, it's usually because we have ulterior motives. If we are good, it's only because we have managed to control and transcend our innate selfishness and brutality.</p>
+        <p>This bleak view of human nature is closely associated with the science writer Richard Dawkins, whose 1976 book <em>The Selfish Gene</em> became popular because it fitted so well with – and helped to justify – the competitive and individualistic ethos that was so prevalent in late 20th-century societies. Like many others, Dawkins justifies his views with reference to the field of evolutionary psychology. Evolutionary psychology theories present-day human traits developed in prehistoric times, during what is termed the 'environment of evolutionary adaptedness'.</p>
+        <p>Prehistory is usually seen as a period of intense competition, when life was such a brutal battle that only those with traits such as selfishness, aggression and ruthlessness survived. And because survival depended on access to resources – such as rivers, forests and animals – there was bound to be conflict between rival groups, which led to the development of traits such as racism and warfare. This seems logical. But, in fact, the assumption on which this all rests – that prehistoric life was a desperate struggle for survival – is false.</p>
+        <p>It's important to remember that in the prehistoric era, the world was very sparsely populated. According to some estimates, around 15,000 years ago, the population of Europe was only 29,000, and the population of the whole world was less than half a million. Humans at that time were hunter-gatherers: people who lived by hunting wild animals and collecting wild plants. With such small population densities, it seems unlikely that prehistoric hunter-gatherer groups had to compete against each other for resources or had any need to develop ruthlessness and competitiveness, or to go to war.</p>
+        <p>There is significant evidence to back this notion from contemporary hunter-gatherer groups, who live in the same way as prehistoric humans did. As the anthropologist Bruce Knauft has remarked, hunter-gatherers are characterised by 'extreme political and sexual egalitarianism'. Knauft has observed that individuals in such groups don't accumulate property or possessions and have an ethical obligation to share everything. They also have methods of preserving egalitarianism by ensuring that disparities of status don't arise.</p>
+        <p>The !Kung people of southern Africa, for example, swap arrows before going hunting and when an animal is killed, the acclaim does not go to the person who fired the arrow, but to the person the arrow belongs to. And if a person becomes too domineering, the other members of the group ostracise them, exiling the offender from society. Typically in such groups, men do not dictate what women do. Women in hunter-gatherer groups worldwide often benefit from a high level of autonomy, being able to select their own marriage partners, decide what work they do and work whenever they choose to. And if a marriage breaks down, they have custody rights over their children.</p>
+        <p>Many anthropologists believe that societies such as the !Kung were normal until a few thousand years ago, when population growth led to the development of agriculture and a settled lifestyle. In view of the above, there seems little reason to assume that traits such as racism, warfare and male domination should have been selected by evolution – as they would have been of little benefit in the prehistoric era. Individuals who behaved selfishly and ruthlessly would be less likely to survive, since they would have been ostracised from their groups.</p>
+        <p>It makes more sense, then, to see traits such as cooperation, egalitarianism, altruism and peacefulness as innate characteristics of human beings. These were the traits that were prevalent in human life for tens of thousands of years. So presumably these traits are still strong in us now.</p>
+        <p>But if prehistoric life wasn't really as brutal as has often been assumed, why do modern humans behave so selfishly and ruthlessly? Perhaps these negative traits should be seen as a later development, the result of environmental and psychological factors. Research has shown repeatedly that when the natural habitats of primates such as apes and gorillas are disrupted, they tend to become more violent and hierarchical.</p>
+        <p>So, it could well be that the same thing has happened to us. I believe that the end of the hunter-gatherer lifestyle and the advent of farming was connected to a psychological change that occurred in some groups of people. There was a new sense of individuality and separateness, which led to a new selfishness, and ultimately to hierarchical societies, patriarchy and warfare. At any rate, these negative traits appear to have developed so recently that it doesn't seem feasible to explain them in adaptive or evolutionary terms.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ SECTION -->
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span id="scoreDisplay">0 / 14</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container">
+            <!-- QUESTIONS 27–30 Multiple Choice -->
+            <div class="quiz-card">
+                <div class="section-title">📌 Questions 27–30</div>
+                <div class="instruction-text">
+                    Choose the correct letter, <strong>A, B, C or D</strong>.<br>
+                    Write the correct letter in boxes <strong>27–30</strong> on your answer sheet.
+                </div>
+                <!-- Q27 -->
+                <div class="question-block" id="q27-block">
+                    <div class="question-text"><strong>27.</strong> What is the writer doing in the first paragraph?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q27" value="A"> A. setting out two opposing views about human nature</label>
+                        <label><input type="radio" name="q27" value="B"> B. justifying his opinion about our tendency to be greedy</label>
+                        <label><input type="radio" name="q27" value="C"> C. describing a commonly held belief about people's behaviour</label>
+                        <label><input type="radio" name="q27" value="D"> D. explaining why he thinks that humans act in a selfish manner</label>
+                    </div>
+                    <div id="exp-27" class="explanation-box"></div>
+                </div>
+                <!-- Q28 -->
+                <div class="question-block" id="q28-block">
+                    <div class="question-text"><strong>28.</strong> What point is made about Richard Dawkins' book <em>The Selfish Gene</em>?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q28" value="A"> A. Its appeal lay in the radical nature of its ideas.</label>
+                        <label><input type="radio" name="q28" value="B"> B. Its success was due to the scientific support it offered.</label>
+                        <label><input type="radio" name="q28" value="C"> C. It presented a view that was in line with the attitudes of its time.</label>
+                        <label><input type="radio" name="q28" value="D"> D. It took an innovative approach to the analysis of human psychology.</label>
+                    </div>
+                    <div id="exp-28" class="explanation-box"></div>
+                </div>
+                <!-- Q29 -->
+                <div class="question-block" id="q29-block">
+                    <div class="question-text"><strong>29.</strong> What does the writer suggest about the prehistoric era in the fourth paragraph?</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q29" value="A"> A. Societies were more complex than many people believe.</label>
+                        <label><input type="radio" name="q29" value="B"> B. Supplies of natural resources were probably relatively plentiful.</label>
+                        <label><input type="radio" name="q29" value="C"> C. Most estimates about population sizes are likely to be inaccurate.</label>
+                        <label><input type="radio" name="q29" value="D"> D. Humans moved across continents more than was previously thought.</label>
+                    </div>
+                    <div id="exp-29" class="explanation-box"></div>
+                </div>
+                <!-- Q30 -->
+                <div class="question-block" id="q30-block">
+                    <div class="question-text"><strong>30.</strong> The writer refers to Bruce Knauft's work as support for the idea that</div>
+                    <div class="mc-option">
+                        <label><input type="radio" name="q30" value="A"> A. selfishness is a relatively recent development in human societies.</label>
+                        <label><input type="radio" name="q30" value="B"> B. only people in isolated communities can live in an unselfish manner.</label>
+                        <label><input type="radio" name="q30" value="C"> C. very few lifestyles have survived unchanged since prehistoric times.</label>
+                        <label><input type="radio" name="q30" value="D"> D. hunter-gatherer cultures worldwide are declining in number.</label>
+                    </div>
+                    <div id="exp-30" class="explanation-box"></div>
+                </div>
+            </div>
+
+            <!-- QUESTIONS 31–35 Summary Completion -->
+            <div class="quiz-card">
+                <div class="section-title">📝 Questions 31–35</div>
+                <div class="instruction-text">
+                    Complete the summary below.<br>
+                    Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br>
+                    Write your answers in boxes <strong>31–35</strong> on your answer sheet.
+                </div>
+                <div class="summary-heading">🌍 Contemporary hunter-gatherer societies</div>
+                <div style="font-size:0.73rem; line-height:1.65;">
+                    Bruce Knauft's research shows that contemporary hunter-gatherer societies tend to exhibit a high level of 
+                    <span class="summary-input"><input type="text" id="inp-31" placeholder="31"></span> in all areas of life. 
+                    In these cultures, distributing resources fairly among all members is a moral obligation. These societies also employ strategies to prevent differences in 
+                    <span class="summary-input"><input type="text" id="inp-32" placeholder="32"></span> occurring: for example, the !Kung follow a custom whereby the credit for one person's success at 
+                    <span class="summary-input"><input type="text" id="inp-33" placeholder="33"></span> is given to another member of the group. 
+                    Individuals who behave in a <span class="summary-input"><input type="text" id="inp-34" placeholder="34"></span> manner are punished by being excluded from the group, and women have a considerable amount of 
+                    <span class="summary-input"><input type="text" id="inp-35" placeholder="35"></span> in choices regarding work and marriage.
+                </div>
+                <div id="exp-summary" class="explanation-box"></div>
+            </div>
+
+            <!-- QUESTIONS 36–40 YES / NO / NOT GIVEN -->
+            <div class="quiz-card">
+                <div class="section-title">✅❌ Questions 36–40</div>
+                <div class="instruction-text">
+                    In boxes <strong>36–40</strong> on your answer sheet, write<br>
+                    <strong>YES</strong> – if the statement agrees with the views of the writer<br>
+                    <strong>NO</strong> – if the statement contradicts the views of the writer<br>
+                    <strong>NOT GIVEN</strong> – if it is impossible to say what the writer thinks about this
+                </div>
+                <div id="yn-questions">
+                    <div class="question-block">
+                        <div class="question-text"><strong>36.</strong> Some anthropologists are mistaken about the point when the number of societies such as the !Kung began to decline.</div>
+                        <div class="yn-radio-group" data-q="36">
+                            <label><input type="radio" name="q36" value="YES"> Yes</label>
+                            <label><input type="radio" name="q36" value="NO"> No</label>
+                            <label><input type="radio" name="q36" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-36" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>37.</strong> Humans who developed warlike traits in prehistory would have had an advantage over those who did not.</div>
+                        <div class="yn-radio-group" data-q="37">
+                            <label><input type="radio" name="q37" value="YES"> Yes</label>
+                            <label><input type="radio" name="q37" value="NO"> No</label>
+                            <label><input type="radio" name="q37" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-37" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>38.</strong> Being peaceful and cooperative is a natural way for people to behave.</div>
+                        <div class="yn-radio-group" data-q="38">
+                            <label><input type="radio" name="q38" value="YES"> Yes</label>
+                            <label><input type="radio" name="q38" value="NO"> No</label>
+                            <label><input type="radio" name="q38" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-38" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>39.</strong> Negative traits are more apparent in some modern cultures than in others.</div>
+                        <div class="yn-radio-group" data-q="39">
+                            <label><input type="radio" name="q39" value="YES"> Yes</label>
+                            <label><input type="radio" name="q39" value="NO"> No</label>
+                            <label><input type="radio" name="q39" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-39" class="explanation-box"></div>
+                    </div>
+                    <div class="question-block">
+                        <div class="question-text"><strong>40.</strong> Animal research has failed to reveal a link between changes in the environment and the emergence of aggressive tendencies.</div>
+                        <div class="yn-radio-group" data-q="40">
+                            <label><input type="radio" name="q40" value="YES"> Yes</label>
+                            <label><input type="radio" name="q40" value="NO"> No</label>
+                            <label><input type="radio" name="q40" value="NOT GIVEN"> Not Given</label>
+                        </div>
+                        <div id="exp-40" class="explanation-box"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="submitBtn" class="btn-submit">✅ Check Answers & Show Explanations</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Correct answers (Cambridge IELTS 19 Test 4 Passage 3)
+    const CORRECT = {
+        q27: "C", q28: "C", q29: "B", q30: "A",
+        q31: "egalitarianism", q32: "status", q33: "hunting", q34: "domineering", q35: "autonomy",
+        q36: "NOT GIVEN", q37: "NO", q38: "YES", q39: "NOT GIVEN", q40: "NO"
+    };
+
+    let submitted = false;
+
+    function getRadioValue(name) {
+        const radio = document.querySelector(`input[name="${name}"]:checked`);
+        return radio ? radio.value : "";
+    }
+
+    function collectAnswers() {
+        return {
+            q27: getRadioValue("q27"), q28: getRadioValue("q28"), q29: getRadioValue("q29"), q30: getRadioValue("q30"),
+            q31: document.getElementById("inp-31")?.value.trim().toLowerCase() || "",
+            q32: document.getElementById("inp-32")?.value.trim().toLowerCase() || "",
+            q33: document.getElementById("inp-33")?.value.trim().toLowerCase() || "",
+            q34: document.getElementById("inp-34")?.value.trim().toLowerCase() || "",
+            q35: document.getElementById("inp-35")?.value.trim().toLowerCase() || "",
+            q36: getRadioValue("q36"), q37: getRadioValue("q37"), q38: getRadioValue("q38"), q39: getRadioValue("q39"), q40: getRadioValue("q40")
+        };
+    }
+
+    function getExplanation(qNum, userAns, correctAns) {
+        const explanations = {
+            27: "First paragraph describes a long-held 'general assumption' that humans are selfish. It's not two opposing views, but a common belief. Correct: C.",
+            28: "Paragraph 2: Dawkins' book 'became popular because it fitted so well with – and helped to justify – the competitive and individualistic ethos ... prevalent in late 20th-century societies.' → matches attitudes of its time. Correct: C.",
+            29: "Fourth paragraph: sparse population and unlikely competition implies resources were sufficient; 'supplies of natural resources were probably relatively plentiful.' Correct: B.",
+            30: "Bruce Knauft's egalitarian hunter-gatherers support the idea that selfishness emerged later (after agriculture). Correct: A.",
+            31: "Passage: 'extreme political and sexual egalitarianism' → answer: egalitarianism.",
+            32: "'disparities of status' → status.",
+            33: "!Kung custom about hunting success → hunting.",
+            34: "'if a person becomes too domineering, the other members ostracise them' → domineering.",
+            35: "'high level of autonomy' → autonomy.",
+            36: "Writer doesn't claim anthropologists are mistaken about decline timing; no clear statement → NOT GIVEN.",
+            37: "Writer argues warlike traits would NOT have advantage (ostracism) → NO.",
+            38: "Writer states cooperation and peacefulness are innate → YES.",
+            39: "No comparison across modern cultures about negative traits → NOT GIVEN.",
+            40: "Research shows disruption leads to violence (link found) → contradicts 'failed to reveal' → NO."
+        };
+        let status = (userAns === correctAns) ? "✅ Correct" : "❌ Incorrect";
+        let userDisplay = (userAns === "") ? "(not answered)" : userAns;
+        if (qNum >= 31 && qNum <= 35) {
+            return `<strong>${status}</strong><br>Your answer: "${userDisplay}" | Correct: "${correctAns}"<br><br><strong>📖 Explanation:</strong> ${explanations[qNum]}`;
+        }
+        return `<strong>${status}</strong><br>Your choice: ${userAns || "none"} | Correct: ${correctAns}<br><br>${explanations[qNum]}`;
+    }
+
+    function evaluateQuiz() {
+        if (submitted) return;
+        const user = collectAnswers();
+        let totalScore = 0;
+
+        // MC 27-30
+        for (let i = 27; i <= 30; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        // Summary 31-35
+        let summaryHtml = `<strong>📋 Summary answers (31–35)</strong><br>`;
+        let summaryCorrectCount = 0;
+        for (let i = 31; i <= 35; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            const ok = (userAns === correct);
+            if (ok) summaryCorrectCount++;
+            summaryHtml += `<p><strong>${i}.</strong> Your: "${userAns || 'blank'}" → ${ok ? '✓ Correct' : '✗ Wrong (correct: '+correct+')'}</p>`;
+            if (i === 31) summaryHtml += `<div class="word-detail"><strong>📖 'egalitarianism'</strong> — paragraph 5: 'extreme political and sexual egalitarianism'.</div>`;
+            if (i === 32) summaryHtml += `<div class="word-detail"><strong>📖 'status'</strong> — paragraph 5: 'disparities of status'.</div>`;
+            if (i === 33) summaryHtml += `<div class="word-detail"><strong>📖 'hunting'</strong> — paragraph 6: 'swap arrows before going hunting'.</div>`;
+            if (i === 34) summaryHtml += `<div class="word-detail"><strong>📖 'domineering'</strong> — paragraph 6: 'if a person becomes too domineering'.</div>`;
+            if (i === 35) summaryHtml += `<div class="word-detail"><strong>📖 'autonomy'</strong> — paragraph 6: 'high level of autonomy'.</div>`;
+        }
+        totalScore += summaryCorrectCount;
+        const summaryExpDiv = document.getElementById("exp-summary");
+        if (summaryExpDiv) {
+            summaryExpDiv.innerHTML = summaryHtml;
+            summaryExpDiv.classList.add("show");
+        }
+
+        // Y/N/NG 36-40
+        for (let i = 36; i <= 40; i++) {
+            const q = `q${i}`;
+            const correct = CORRECT[q];
+            const userAns = user[q];
+            if (userAns === correct) totalScore++;
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                expDiv.innerHTML = getExplanation(i, userAns, correct);
+                expDiv.classList.add("show");
+            }
+        }
+
+        document.getElementById("scoreDisplay").innerText = `${totalScore} / 14`;
+
+        // disable all interactive except reset
+        document.querySelectorAll('input[type="radio"], input[type="text"], .btn-submit').forEach(el => {
+            if (el.id !== "resetQuizBtn") el.disabled = true;
+        });
+        submitted = true;
+    }
+
+    function resetQuiz() {
+        submitted = false;
+        for (let i = 27; i <= 30; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        for (let i = 31; i <= 35; i++) {
+            const inp = document.getElementById(`inp-${i}`);
+            if (inp) inp.value = "";
+        }
+        const sumExp = document.getElementById("exp-summary");
+        if (sumExp) sumExp.classList.remove("show");
+        for (let i = 36; i <= 40; i++) {
+            document.querySelectorAll(`input[name="q${i}"]`).forEach(r => r.checked = false);
+            const exp = document.getElementById(`exp-${i}`);
+            if (exp) exp.classList.remove("show");
+        }
+        document.querySelectorAll('input[type="radio"], input[type="text"]').forEach(el => el.disabled = false);
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) submitBtn.disabled = false;
+        document.getElementById("scoreDisplay").innerText = "0 / 14";
+    }
+
+    document.getElementById("submitBtn")?.addEventListener("click", evaluateQuiz);
+    document.getElementById("resetQuizBtn")?.addEventListener("click", resetQuiz);
+</script>
+</body>
+</html>
